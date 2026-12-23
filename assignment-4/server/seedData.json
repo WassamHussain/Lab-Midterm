@@ -1,0 +1,18 @@
+[
+  { "id": 1, "name": "Pumpkin Chai Coffee", "price": 13.99, "rating": 4.7, "reviews": 2546, "image": "/images/pumpkin.svg",
+    "description": "Bold dark roast with warm pumpkin and chai spice. Whole bean, 10 oz bag, roasted to order." },
+  { "id": 2, "name": "White Chocolate Pistachio Coffee", "price": 13.99, "rating": 4.5, "reviews": 41, "image": "/images/pistachio.svg",
+    "description": "Smooth white chocolate and toasted pistachio over a medium-dark roast. Whole bean, 10 oz bag." },
+  { "id": 3, "name": "Maple Cinnamon Coffee", "price": 13.99, "rating": 4.5, "reviews": 180, "image": "/images/maple.svg",
+    "description": "Sweet maple and warm cinnamon in every cup. Whole bean, 10 oz bag, roasted to order." },
+  { "id": 4, "name": "Power Surge Coffee", "price": 19.99, "rating": 4.6, "reviews": 177, "image": "/images/surge.svg",
+    "description": "Extra-caffeinated blend for the mornings that need a little more. Whole bean, 10 oz bag." },
+  { "id": 5, "name": "Dark Roast Coffee", "price": 16.99, "rating": 4.8, "reviews": 1203, "image": "/images/dark.svg",
+    "description": "Our classic dark roast: strong, smooth and never bitter. Whole bean, 10 oz bag." },
+  { "id": 6, "name": "Espresso Roast Coffee", "price": 16.99, "rating": 4.6, "reviews": 642, "image": "/images/espresso.svg",
+    "description": "Rich, syrupy and made for the espresso machine. Whole bean, 10 oz bag." },
+  { "id": 7, "name": "Decaf Coffee", "price": 15.99, "rating": 4.4, "reviews": 318, "image": "/images/decaf.svg",
+    "description": "All the flavour of our dark roast with the caffeine taken out. Whole bean, 10 oz bag." },
+  { "id": 8, "name": "Cold Brew Grounds", "price": 17.99, "rating": 4.7, "reviews": 455, "image": "/images/coldbrew.svg",
+    "description": "Coarse grounds made for slow, smooth cold brew. 10 oz bag." }
+]
