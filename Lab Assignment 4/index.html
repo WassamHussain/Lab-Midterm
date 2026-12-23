@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid #ddd; }
+    .out { color: #b91c1c; }
+    #status { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+  <p id="status">Loading…</p>
+  <ul id="list"></ul>
+
+  <script>
+    const status = document.getElementById("status");
+    const list = document.getElementById("list");
+
+    fetch("/api/products")
+      .then(res => {
+        if (!res.ok) throw new Error("Server returned " + res.status);
+        return res.json();
+      })
+      .then(products => {
+        status.hidden = true;
+        products.forEach(p => {
+          const li = document.createElement("li");
+          const name = document.createElement("span");
+          name.textContent = p.name + (p.inStock ? "" : " (out of stock)");
+          if (!p.inStock) name.className = "out";
+          const price = document.createElement("span");
+          price.textContent = "$" + p.price.toFixed(2);
+          li.append(name, price);
+          list.appendChild(li);
+        });
+      })
+      .catch(err => { status.textContent = "Could not load products: " + err.message; });
+  </script>
+</body>
+</html>

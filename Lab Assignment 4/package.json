@@ -1,0 +1,8 @@
+{
+  "name": "lab-4",
+  "version": "1.0.0",
+  "description": "Lab 4 - first API endpoint with Express",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}
