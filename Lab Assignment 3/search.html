@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Product Search</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    input { width: 100%; padding: 10px; font-size: 1rem; box-sizing: border-box; border: 1px solid #888; border-radius: 6px; }
+    ul { list-style: none; padding: 0; margin-top: 16px; }
+    li { padding: 8px 4px; border-bottom: 1px solid #ddd; }
+    #empty { color: #666; }
+  </style>
+</head>
+<body>
+  <input id="search" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off">
+  <ul id="list"></ul>
+  <p id="empty" hidden>No products match your search.</p>
+
+  <script>
+    const products = [
+      "Wireless Mouse", "Mechanical Keyboard", "USB-C Hub", "Laptop Stand", "Noise-Cancelling Headphones",
+      "Webcam HD", "External SSD", "Monitor Arm", "Desk Lamp", "Bluetooth Speaker"
+    ];
+
+    const input = document.getElementById("search");
+    const list = document.getElementById("list");
+    const empty = document.getElementById("empty");
+
+    function render(items) {
+      list.innerHTML = "";
+      items.forEach(name => {
+        const li = document.createElement("li");
+        li.textContent = name;
+        list.appendChild(li);
+      });
+      empty.hidden = items.length > 0;
+    }
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      render(products.filter(p => p.toLowerCase().includes(q)));
+    });
+
+    render(products);
+  </script>
+</body>
+</html>

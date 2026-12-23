@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Validation</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 360px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin-bottom: 6px; }
+    input { width: 100%; padding: 10px; font-size: 1rem; box-sizing: border-box; border: 2px solid #888; border-radius: 6px; }
+    input.valid { border-color: #16a34a; }
+    input.invalid { border-color: #dc2626; }
+    #msg { margin-top: 8px; min-height: 1.5em; }
+    #msg.valid { color: #15803d; }
+    #msg.invalid { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <label for="email">Email address</label>
+  <input id="email" type="text" inputmode="email" autocomplete="off">
+  <div id="msg" aria-live="polite"></div>
+
+  <script>
+    const input = document.getElementById("email");
+    const msg = document.getElementById("msg");
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    input.addEventListener("input", () => {
+      const value = input.value.trim();
+
+      if (value === "") { // nothing typed: reset
+        input.className = msg.className = "";
+        msg.textContent = "";
+        return;
+      }
+
+      const ok = emailRegex.test(value);
+      input.className = msg.className = ok ? "valid" : "invalid";
+      msg.textContent = ok ? "✓ Valid email" : "✗ Enter an email like name@example.com";
+    });
+  </script>
+</body>
+</html>

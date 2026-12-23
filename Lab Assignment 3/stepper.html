@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantity Stepper</title>
+  <style>
+    body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #f5f5f5; }
+    .stepper { display: flex; align-items: center; gap: 12px; }
+    button { width: 40px; height: 40px; font-size: 1.25rem; border: 1px solid #888; border-radius: 6px; background: #fff; cursor: pointer; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+    button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    #qty { min-width: 2ch; text-align: center; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stepper">
+    <button id="dec" aria-label="Decrease quantity">&minus;</button>
+    <span id="qty" aria-live="polite">1</span>
+    <button id="inc" aria-label="Increase quantity">+</button>
+  </div>
+
+  <script>
+    const qtyEl = document.getElementById("qty");
+    const decBtn = document.getElementById("dec");
+    const incBtn = document.getElementById("inc");
+    let qty = 1;
+
+    function render() {
+      qtyEl.textContent = qty;
+      decBtn.disabled = qty === 1; // never go below 1
+    }
+
+    incBtn.addEventListener("click", () => { qty++; render(); });
+    decBtn.addEventListener("click", () => { if (qty > 1) { qty--; render(); } });
+
+    render();
+  </script>
+</body>
+</html>
