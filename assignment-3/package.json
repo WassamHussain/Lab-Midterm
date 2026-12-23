@@ -1,0 +1,12 @@
+{
+  "name": "assignment-3",
+  "version": "1.0.0",
+  "description": "Dead Bean Coffee Co - interactive cart, checkout validation and live product data (Assignment 3)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
