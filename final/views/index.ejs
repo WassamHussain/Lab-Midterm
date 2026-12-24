@@ -19,9 +19,32 @@
     <section class="products" id="shop" aria-labelledby="best-title">
       <div class="container">
         <h2 id="best-title" class="section-title">Best sellers</h2>
-        <% if (products.length === 0) { %>
+        <form action="/" method="get" class="row g-2 mb-3">
+          <div class="col-12 col-md-5"><input type="search" name="q" value="<%= q %>" class="form-control" placeholder="Search coffee" aria-label="Search"></div>
+          <div class="col-6 col-md-3">
+            <select name="category" class="form-select filter-select" aria-label="Category">
+              <option value="">All categories</option>
+              <% categories.forEach(c => { %>
+              <option value="<%= c %>" <%= c === category ? 'selected' : '' %>><%= c %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <select name="sort" class="form-select filter-select" aria-label="Sort">
+              <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+              <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+              <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2"><button type="submit" class="btn btn-dw w-100">Search</button></div>
+        </form>
+
+        <% if (storeEmpty) { %>
           <p class="text-center">No products available</p>
+        <% } else if (total === 0) { %>
+          <p class="text-center">No products match your search</p>
         <% } else { %>
+        <p>Showing <%= products.length %> of <%= total %> products</p>
         <div class="row g-4">
           <% products.forEach(product => { %>
           <div class="col-12 col-sm-6 col-lg-3">
@@ -29,11 +52,26 @@
               <a href="/products/<%= product._id %>"><img src="<%= product.image || '/images/dark.svg' %>" alt="<%= product.name %>" class="product-img"></a>
               <h3 class="product-name"><a href="/products/<%= product._id %>"><%= product.name %></a></h3>
               <p class="product-price">$<%= product.price.toFixed(2) %></p>
+              <% if (product.stock === 0) { %>
+                <p><span class="badge bg-secondary">Out of stock</span></p>
+              <% } else if (product.stock < lowStock) { %>
+                <p><span class="badge bg-warning text-dark">Low stock</span></p>
+              <% } %>
               <button type="button" class="btn btn-outline-light w-100">Add to Cart</button>
             </article>
           </div>
           <% }) %>
         </div>
+
+        <nav class="mt-4" aria-label="Product pages">
+          <ul class="pagination justify-content-center">
+            <li class="page-item <%= page === 1 ? 'disabled' : '' %>"><a class="page-link" href="<%= pageLink(Math.max(1, page - 1)) %>">Previous</a></li>
+            <% for (let n = 1; n <= totalPages; n++) { %>
+            <li class="page-item <%= n === page ? 'active' : '' %>"><a class="page-link" href="<%= pageLink(n) %>"><%= n %></a></li>
+            <% } %>
+            <li class="page-item <%= page === totalPages ? 'disabled' : '' %>"><a class="page-link" href="<%= pageLink(Math.min(totalPages, page + 1)) %>">Next</a></li>
+          </ul>
+        </nav>
         <% } %>
       </div>
     </section>

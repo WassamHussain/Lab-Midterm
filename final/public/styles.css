@@ -351,6 +351,24 @@ a:focus-visible,
   border: 2px solid #000;
 }
 
+/* Search, filter and pagination */
+.filter-select {
+  border-radius: 0;
+}
+.pagination {
+  --bs-pagination-bg: #000;
+  --bs-pagination-color: #fff;
+  --bs-pagination-border-color: #444;
+  --bs-pagination-hover-bg: var(--grey);
+  --bs-pagination-hover-color: #fff;
+  --bs-pagination-active-bg: var(--red);
+  --bs-pagination-active-border-color: var(--red);
+  --bs-pagination-disabled-bg: #000;
+  --bs-pagination-disabled-color: #666;
+  --bs-pagination-disabled-border-color: #444;
+  --bs-pagination-border-radius: 0;
+}
+
 /* keep page headings clear of the centred logo */
 @media (min-width: 992px) {
   main.detail {
