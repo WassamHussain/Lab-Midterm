@@ -369,6 +369,11 @@ a:focus-visible,
   --bs-pagination-border-radius: 0;
 }
 
+/* Admin */
+.admin-narrow {
+  max-width: 640px;
+}
+
 /* keep page headings clear of the centred logo */
 @media (min-width: 992px) {
   main.detail {

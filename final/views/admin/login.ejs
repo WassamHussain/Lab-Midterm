@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Admin login' }) %>
+  <main class="container detail admin-narrow">
+    <h1 class="detail-name">Admin login</h1>
+    <%- include('../partials/flash') %>
+    <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+    <form action="/admin/login" method="post">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" id="password" name="password" class="form-control mb-3" required>
+      <button type="submit" class="btn btn-dw w-100">Log in</button>
+    </form>
+  </main>
+<%- include('../partials/footer') %>
