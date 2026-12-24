@@ -1,17 +1,19 @@
-<%- include('partials/header') %>
+<%- include('partials/header', { title: product.name }) %>
   <main class="container detail">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="/">Coffee</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Dark Roast Coffee</li>
+        <li class="breadcrumb-item active" aria-current="page"><%= product.name %></li>
       </ol>
     </nav>
     <div class="row g-4 g-lg-5">
-      <div class="col-12 col-md-6"><img src="/images/dark.svg" alt="Dark Roast Coffee" class="detail-img"></div>
+      <div class="col-12 col-md-6"><img src="<%= product.image || '/images/dark.svg' %>" alt="<%= product.name %>" class="detail-img"></div>
       <div class="col-12 col-md-6">
-        <h1 class="detail-name">Dark Roast Coffee</h1>
-        <p class="detail-price">$16.99</p>
-        <p class="detail-desc">Our classic dark roast: strong, smooth and never bitter. Whole bean, 10 oz bag.</p>
+        <h1 class="detail-name"><%= product.name %></h1>
+        <p class="detail-price">$<%= product.price.toFixed(2) %></p>
+        <p>Category: <%= product.category %></p>
+        <p><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
+        <p class="detail-desc"><%= product.description %></p>
         <button type="button" class="btn btn-dw btn-lg">Add to Cart</button>
       </div>
     </div>
