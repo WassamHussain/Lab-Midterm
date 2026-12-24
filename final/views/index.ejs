@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+  <main>
+    <section class="hero">
+      <div class="container-fluid px-3 px-lg-5">
+        <div class="row align-items-center gy-4">
+          <div class="col-12 col-lg-7">
+            <h1>The spirits have been summoned</h1>
+            <p class="hero-text">Aged in oak rum barrels and cast into the flames, our dark roast has returned from the abyss for a limited time.</p>
+            <a href="#shop" class="btn btn-dw">Shop dark roast</a>
+            <a href="#shop" class="btn btn-dw">Shop all coffee</a>
+          </div>
+          <div class="col-12 col-lg-5 text-center">
+            <img src="/images/dark.svg" alt="Dark Roast coffee bag" class="hero-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="shop" aria-labelledby="best-title">
+      <div class="container">
+        <h2 id="best-title" class="section-title">Best sellers</h2>
+        <div class="row g-4" id="product-grid">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <a href="/products/1"><img src="/images/dark.svg" alt="Dark Roast Coffee" class="product-img"></a>
+              <h3 class="product-name"><a href="/products/1">Dark Roast Coffee</a></h3>
+              <p class="product-price">$16.99</p>
+              <button type="button" class="btn btn-outline-light w-100">Add to Cart</button>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <a href="/products/1"><img src="/images/pumpkin.svg" alt="Pumpkin Chai Coffee" class="product-img"></a>
+              <h3 class="product-name"><a href="/products/1">Pumpkin Chai Coffee</a></h3>
+              <p class="product-price">$13.99</p>
+              <button type="button" class="btn btn-outline-light w-100">Add to Cart</button>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <a href="/products/1"><img src="/images/surge.svg" alt="Power Surge Coffee" class="product-img"></a>
+              <h3 class="product-name"><a href="/products/1">Power Surge Coffee</a></h3>
+              <p class="product-price">$19.99</p>
+              <button type="button" class="btn btn-outline-light w-100">Add to Cart</button>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="product-card h-100">
+              <a href="/products/1"><img src="/images/decaf.svg" alt="Decaf Coffee" class="product-img"></a>
+              <h3 class="product-name"><a href="/products/1">Decaf Coffee</a></h3>
+              <p class="product-price">$15.99</p>
+              <button type="button" class="btn btn-outline-light w-100">Add to Cart</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<%- include('partials/footer') %>
